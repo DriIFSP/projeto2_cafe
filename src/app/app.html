@@ -1,0 +1,45 @@
+<header>
+  <div class="container">
+    <button (click)="irPara('products')">NgCoffee</button>
+    <button (click)="irPara('cart')">Carrinho ({{cart.length}})</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <p>pagina {{ pagina() }} </p>
+
+    @if(pagina() ==="products"){
+    <h2>LISTA DE PRODUTOS</h2>
+    <div class="product-list">
+      @for (product of products; track product.id){
+      <div class="card">
+        <div class="card-content">
+          <span class="title">{{product.name}}</span>
+          <span class="description">{{product.description}}</span>
+          <button (click)="adicionarCarrinho(product)">Adicionar ao Carrinho</button>
+        </div>
+      </div>
+      }
+    </div>
+    }
+    @else{
+    <h2>ITENS DO CARRINHO</h2>
+    <div class="cart-list">
+      @for(product of cart; track $index){
+      <div class="card">
+        <div class="card-content">
+          <span class="title">{{product.name}}</span>
+          <span class="description">{{product.description}}</span>
+          <button (click)="removerCarrinho($index)">Remover ao Carrinho</button>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+
+  </div>
+
+</main>
